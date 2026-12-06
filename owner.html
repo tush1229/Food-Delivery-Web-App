@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Owner Dashboard | Devkinundan Food</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">  
+    <style>
+        :root {
+            --primary: #ff512f;
+            --secondary: #dd2476;
+            --accent: #00f2fe;
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+
+        * { box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(45deg, #0f0c29, #302b63, #24243e);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* LOGIN CARD */
+        .login-card {
+            width: 400px;
+            padding: 40px;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.2);
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            animation: fadeInScale 0.6s ease;
+        }
+
+        /* DASHBOARD CARD */
+        .dashboard-container {
+            width: 95%;
+            max-width: 1200px;
+            display: none;
+            animation: slideInUp 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .main-card {
+            background: var(--glass);
+            backdrop-filter: blur(25px);
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 30px;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        /* TABLE STYLING */
+        .table-wrapper {
+            max-height: 500px;
+            overflow-y: auto;
+            border-radius: 20px;
+            background: rgba(0,0,0,0.2);
+        }
+
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        
+        thead {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            position: sticky; top: 0; z-index: 10;
+        }
+
+        th { padding: 18px; font-weight: 600; text-transform: uppercase; font-size: 13px; }
+        td { padding: 15px 18px; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 14px; }
+
+        tbody tr { transition: 0.3s; opacity: 0; animation: fadeIn 0.5s forwards; }
+        tbody tr:hover { background: rgba(255,255,255,0.05); transform: scale(1.01); }
+
+        /* BUTTONS */
+        .btn {
+            padding: 10px 20px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-delete { background: #ff4b2b; color: white; margin-right: 5px; }
+        .btn-edit { background: #f09819; color: white; }
+        .btn-offer { background: var(--accent); color: #111; margin-right: 10px; }
+        .btn-home { background: var(--glass); color: white; border: 1px solid white; }
+
+        .btn:hover { transform: translateY(-3px); filter: brightness(1.2); }
+
+        input {
+            width: 100%; padding: 15px; margin-bottom: 20px;
+            background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 15px; color: white; text-align: center; font-size: 18px;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeInScale { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        @keyframes slideInUp { from { opacity: 0; transform: translateY(50px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeIn { to { opacity: 1; } }
+
+        .hidden { display: none; }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <div class="login-card" id="loginBox">
+        <h1 style="margin-top:0">🔐 Owner</h1>
+        <p style="opacity: 0.7;">Enter your professional PIN</p>
+        <input type="password" id="adminPin" placeholder="••••">
+        <button class="btn" style="width:100%; background: linear-gradient(to right, var(--primary), var(--secondary));" onclick="login()">Enter Dashboard</button>
+    </div>
+    <div class="dashboard-container" id="dashboardBox">
+        <div class="header-flex">
+            <div>
+                <h1 style="margin:0">📦 Order Management</h1>
+                <p style="opacity: 0.6; margin: 5px 0 0 0;">Live Customer Requests</p>
+            </div>
+            <div>
+                <button class="btn btn-offer" onclick="manageOffers()">🚀 Manage Offers</button>
+                <button class="btn btn-home" onclick="location.href='category.html'">Home</button>
+            </div>
+        </div>
+
+        <div class="main-card">
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Customer</th>
+                            <th>Items & Total</th>
+                            <th>Contact</th>
+                            <th>Delivery Address</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTable">
+                        <tr><td colspan="6" style="text-align:center">Loading secured data...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/appwrite@21.5.0/dist/iife/sdk.min.js"></script>
+    <script>
+        const OWNER_PIN = "9110";
+        const client = new Appwrite.Client().setEndpoint("https://sgp.cloud.appwrite.io/v1").setProject("6957b1dd002761ce3061");
+        const databases = new Appwrite.Databases(client);
+        const DB_ID = "695962e20038946ad5d0";
+        const COLL_ID = "orderdata";
+        function login() {
+            const pin = document.getElementById("adminPin").value;
+            if (pin === OWNER_PIN) {
+                document.getElementById("loginBox").classList.add("hidden");
+                document.getElementById("dashboardBox").style.display = "block";
+                loadOrders();
+            } else {
+                alert("Unauthorized PIN");
+            }
+        }
+        async function loadOrders() {
+            try {
+                const res = await databases.listDocuments(DB_ID, COLL_ID);
+                const tbody = document.getElementById("ordersTable");
+                tbody.innerHTML = "";
+
+                res.documents.forEach((o, i) => {
+                    const row = document.createElement("tr");
+                    row.style.animationDelay = (i * 0.1) + "s";
+                    row.innerHTML = `
+                        <td>${i + 1}</td>
+                        <td><strong>${o.name}</strong><br><small>${o.email}</small></td>
+                        <td>${o.items}<br><strong style="color:var(--accent)">₹${o.total || '0'}</strong></td>
+                        <td>${o.mobile}</td>
+                        <td style="max-width:200px">${o.address}</td>
+                        <td>
+                            <button class="btn btn-edit" onclick="editOrder('${o.$id}')">✎</button>
+                            <button class="btn btn-delete" onclick="deleteOrder('${o.$id}')">🗑</button>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                });
+            } catch (err) {
+                alert("Database Error: " + err.message);
+            } }
+        async function deleteOrder(id) {
+            if (confirm("Are you sure you want to remove this record?")) {
+                try {
+                    await databases.deleteDocument(DB_ID, COLL_ID, id);
+                    loadOrders(); // Refresh
+                } catch (err) { alert(err.message); }
+            } }
+        function editOrder(id) {
+            alert("Edit feature for Document ID: " + id + "\nThis would open a modal with current data.");
+            // Logic: fetch document, show modal, updateDocument()
+        }
+        function manageOffers() {
+            window.location.href = "maoffers.html"; 
+            // Create this page to update a separate "offers" collection in Appwrite
+        }
+    </script>
+</body>
+</html>

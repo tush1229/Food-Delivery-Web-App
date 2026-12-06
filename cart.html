@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Cart | Devkinundan Food</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --primary: #ff512f;
+    --secondary: #dd2476;
+    --glass: rgba(255, 255, 255, 0.15);
+    --dark-glass: rgba(0, 0, 0, 0.4);
+}
+
+* {
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=2070") no-repeat center/cover fixed;
+    color: white;
+}
+
+/* ================= NAVBAR ================= */
+.top-navbar {
+    height: 80px;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(15px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 50px;
+    border-bottom: 2px solid var(--primary);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    background: linear-gradient(to right, #ff512f, #f09819);
+
+    /* 1. The Standard Property (This stops the error/warning) */
+    background-clip: text;
+
+    /* 2. The Vendor Property (This makes it work in Chrome/Safari/Edge) */
+    -webkit-background-clip: text;
+
+    /* 3. The Fill Property (Required for the gradient to show) */
+    -webkit-text-fill-color: transparent;
+
+    /* 4. Accessibility Fallback (Shows color if the browser is too old) */
+    display: inline-block;
+    color: #ff512f;
+}
+.nav-links a {
+    text-decoration: none;
+    padding: 8px 20px;
+    margin-left: 10px;
+    border-radius: 30px;
+    color: white;
+    font-size: 14px;
+    transition: 0.3s;
+    border: 1px solid transparent;
+}
+
+.nav-links a:hover {
+    background: var(--glass);
+    border-color: var(--primary);
+}
+
+/* ================= CART CONTAINER ================= */
+.main {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 50px 20px;
+}
+
+.cart-card {
+    width: 100%;
+    max-width: 500px;
+    background: var(--dark-glass);
+    backdrop-filter: blur(25px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 30px;
+    padding: 35px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+    animation: fadeInScale 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes fadeInScale {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+h2 {
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 30px;
+    letter-spacing: 1px;
+}
+
+/* ================= CART ITEMS ================= */
+#items {
+    min-height: 100px;
+}
+
+.item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 15px;
+    border-left: 4px solid var(--primary);
+    animation: slideIn 0.5s ease forwards;
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.item:hover {
+    background: rgba(255,255,255,0.2);
+    transform: translateX(10px);
+}
+
+.item-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.item-name { font-weight: 600; font-size: 16px; }
+.item-price { color: #2ecc71; font-weight: 700; }
+
+.remove-btn {
+    background: none;
+    border: none;
+    color: #ff4d4d;
+    cursor: pointer;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.remove-btn:hover { transform: rotate(90deg) scale(1.2); }
+
+@keyframes slideIn {
+    from { transform: translateX(-30px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+/* ================= SUMMARY & FOOTER ================= */
+.total-section {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    text-align: center;
+}
+
+.total-label { font-size: 14px; opacity: 0.7; }
+.total-amount { 
+    font-size: 32px; 
+    font-weight: 700; 
+    color: white;
+    display: block;
+    margin-bottom: 20px;
+}
+
+.checkout-btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(45deg, var(--primary), var(--secondary));
+    color: white;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(221, 36, 118, 0.4);
+    transition: 0.4s;
+}
+
+.checkout-btn:hover:not(:disabled) {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(221, 36, 118, 0.6);
+}
+
+.checkout-btn:disabled {
+    filter: grayscale(1);
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* Empty State Animation */
+.empty-msg {
+    text-align: center;
+    padding: 20px;
+    font-style: italic;
+    opacity: 0.6;
+}
+</style>
+</head>
+<body>
+<div class="top-navbar">
+    <div class="logo">🍽️ Devkinundan</div>
+    <div class="nav-links">
+        <a href="category.html">Home</a>
+        <a href="bucket.html">My Cart</a>
+        <a href="orders.html">Orders</a>
+    </div>
+</div>
+<div class="main">
+    <div class="cart-card">
+        <h2>Shopping Cart</h2>
+
+        <div id="items">
+            </div>
+
+        <div class="total-section">
+            <span class="total-label">Payable Amount</span>
+            <span class="total-amount" id="total">₹0</span>
+
+            <button class="checkout-btn" id="checkoutBtn" onclick="checkout()">
+                Proceed to Checkout
+            </button>
+        </div>
+    </div>
+</div>
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+function renderCart() {
+    const itemsDiv = document.getElementById("items");
+    const totalDisplay = document.getElementById("total");
+    const checkoutBtn = document.getElementById("checkoutBtn");
+    itemsDiv.innerHTML = "";
+    let total = 0;
+    if (cart.length === 0) {
+        itemsDiv.innerHTML = "<div class='empty-msg'>Your bucket is empty... 🍔</div>";
+        checkoutBtn.disabled = true;
+        totalDisplay.innerText = "₹0";
+        return;
+    }
+    checkoutBtn.disabled = false;
+    cart.forEach((item, index) => {
+        // Create item element
+        const itemEl = document.createElement("div");
+        itemEl.className = "item";
+        itemEl.style.animationDelay = `${index * 0.1}s`; // Staggered animation
+        
+        itemEl.innerHTML = `
+            <div class="item-info">
+                <span class="item-name">${item.name}</span>
+                <span class="item-price">₹${item.price}</span>
+            </div>
+            <button class="remove-btn" onclick="removeItem(${index})">✕</button>
+        `;
+        
+        itemsDiv.appendChild(itemEl);
+        total += item.price;
+    });
+    // Animated counter for total
+    animateValue(totalDisplay, 0, total, 500);
+}
+function removeItem(index) {
+    const itemElements = document.querySelectorAll(".item");
+    // Add exit animation
+    itemElements[index].style.transform = "translateX(50px)";
+    itemElements[index].style.opacity = "0";
+
+    setTimeout(() => {
+        cart.splice(index, 1);
+        localStorage.setItem("cart", JSON.stringify(cart));
+        renderCart();
+    }, 300);
+}
+function animateValue(obj, start, end, duration) {
+    let startTimestamp = null;
+    const step = (timestamp) => {
+        if (!startTimestamp) startTimestamp = timestamp;
+        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+        obj.innerHTML = "₹" + Math.floor(progress * (end - start) + start);
+        if (progress < 1) {
+            window.requestAnimationFrame(step);
+        }
+    };
+    window.requestAnimationFrame(step);
+}
+
+function checkout() {
+    window.location.href = "checkout.html";
+}
+// Initial Render
+renderCart();
+</script>
+</body>
+</html>

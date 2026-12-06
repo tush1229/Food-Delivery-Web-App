@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devkinundan | Fast Food</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --accent: #ff0303;
+            --accent-glow: rgba(255, 3, 3, 0.4);
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.15);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Poppins", sans-serif; }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at center, #1a0505, #000);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* ================= TOP BAR (Universal) ================= */
+        .top-bar {
+            height: 70px;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(15px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            border-bottom: 2px solid var(--accent);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .brand { font-size: clamp(16px, 4vw, 24px); font-weight: 800; color: #fff; }
+        
+        .search { flex: 1; margin: 0 20px; max-width: 500px; }
+        .search input {
+            width: 100%;
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            outline: none;
+        }
+        /* ================= LAYOUT ENGINE ================= */
+        .layout {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .side-menu {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 20px;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .category-scroll {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            scrollbar-width: none; /* Hide scrollbar for clean look */
+        }
+
+        .side-btn {
+            white-space: nowrap;
+            padding: 12px 24px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass);
+            color: #fff;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .side-btn:hover { background: var(--accent); }
+
+        /* ================= SMART RESPONSIVE GRID ================= */
+        .food-scroll {
+            padding: 30px 5%;
+        }
+
+        .food-grid {
+            display: grid;
+            /* This logic creates 4 columns on large screens and shrinks automatically */
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+            gap: 25px;
+        }
+
+        .food-card {
+            background: var(--glass);
+            border-radius: 25px;
+            padding: 15px;
+            border: 1px solid var(--glass-border);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .img-container {
+            width: 100%;
+            aspect-ratio: 4/3; /* Keeps images consistent */
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .food-info { padding: 15px 0; flex-grow: 1; }
+        .food-name { font-size: 1.1rem; font-weight: 600; display: block; margin-bottom: 5px; }
+        .food-price { color: var(--accent); font-weight: 800; font-size: 1.3rem; }
+
+        .food-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .qty {
+            width: 60px;
+            background: #000;
+            border: 1px solid var(--glass-border);
+            color: #fff;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .add-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            background: var(--accent);
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* ================= DESKTOP SPECIFIC (Laptop 4 Columns + Side) ================= */
+        @media (min-width: 1024px) {
+            .layout { flex-direction: row; }
+            .side-menu {
+                width: 300px;
+                height: calc(100vh - 70px);
+                position: sticky;
+                top: 70px;
+                border-right: 1px solid var(--glass-border);
+                border-bottom: none;
+            }
+            .category-scroll { flex-direction: column; overflow-y: auto; }
+            .food-grid {
+                /* Forces exactly 4 columns on large laptop screens */
+                grid-template-columns: repeat(4, 1fr); 
+            }
+        }
+
+        /* Floating Cart (Mobile) */
+        .mobile-cart-fab {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: var(--accent);
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 25px var(--accent-glow);
+            z-index: 2000;
+            cursor: pointer;
+            border: 2px solid #fff;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #fff;
+            color: #000;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            font-size: 12px;
+            font-weight: 800;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Butterfly */
+        .butterfly {
+            position: fixed; width: 25px; height: 25px; pointer-events: none; z-index: 9999;
+            transition: all 0.8s ease-in-out;
+        }
+        .wing { width: 12px; height: 18px; background: var(--accent); position: absolute; border-radius: 50% 50% 0 50%; animation: flap 0.2s infinite; }
+        .wing.right { left: 12px; border-radius: 50% 50% 50% 0; animation-delay: 0.1s; }
+        @keyframes flap { 0%, 100% { transform: rotateY(0deg); } 50% { transform: rotateY(80deg); } }
+
+    </style>
+</head>
+<body>
+<div class="top-bar">
+    <div class="brand">🔥 DEV-FOOD</div>
+    <div class="search"><input id="search" placeholder="Search menu..." onkeyup="searchFood()"></div>
+    
+</div>
+<div class="layout">
+    <div class="side-menu">
+        <h4 style="margin-bottom: 15px; color: var(--accent); letter-spacing: 1px;">CATEGORIES</h4>
+        <div class="category-scroll">
+            <button class="side-btn" onclick="location.href='offers.html'">Offers 🎉</button>
+            <button class="side-btn" onclick="location.href='fastfood2.html'">🍦 Ice-Cream</button>
+            <button class="side-btn" onclick="location.href='fastfood3.html'">🥗 Veg-Food</button>
+            <button class="side-btn" onclick="location.href='fastfood4.html'">🍗 Non-Veg</button>
+            <button class="side-btn" onclick="bucket()" style="background: var(--accent); border:none; font-weight:800;">🛒 CHECKOUT</button>
+        </div>
+
+        <div id="items-list" style="margin-top: 30px;" class="desktop-only">
+            <h4 style="font-size: 12px; opacity: 0.7;">LIVE CART (<span id="count-desktop">0</span>)</h4>
+            <div id="cart-items-container" style="margin-top: 15px;"></div>
+        </div>
+    </div>
+
+    <div class="food-scroll">
+        <div class="food-grid" id="foodGrid"></div>
+    </div>
+</div>
+<div class="mobile-cart-fab" id="cart-target" onclick="bucket()">
+    <span style="font-size: 28px;">🛒</span>
+    <div class="cart-badge" id="count-mobile">0</div>
+</div>
+<script>
+const foods = [
+    { name: "Aloo Tikki Burger", price: 120, img: "images/Aloo-Tikki-Burger.jpg" },
+  { name: "burger fries cola", price: 200, img: "images/burger-french-fries-cola-black.jpg" },
+  { name: "cheese-pizza", price: 80, img: "images/cheese-pizza.jpg" },
+  { name: "chicken-momos", price: 100, img: "images/chicken-momos.jpg" },
+  { name: "sandwich", price: 150, img: "images/sandwich.jpg" },
+  { name: "Vegetable-roll", price: 50, img: "images/Vegetable-rool.jpg" },
+  { name: "Burger", price: 120, img: "images/burger.jpg" },
+  { name: "Pizza", price: 200, img: "images/pizza.jpg" },
+  { name: "veg-spring-rol", price: 80, img: "images/veg-spring-roll.jpg" },
+  { name: "french-fries", price: 100, img: "images/french-fries.jpg" },
+  { name: "burger-pizza-friess", price: 150, img: "images/burger-pizza-french-fries.jpg" },
+  { name: "Sweet-Potato-Pizza", price: 50, img: "images/Sweet-Potato-Pizza.jpg" },
+  { name: "Chicken-Chowmein", price: 120, img: "images/Chicken-Chow.jpg" },
+  { name: "chicken Pizza", price: 200, img: "images/chicken-pizza.jpg" },
+  { name: "fried-momos", price: 80, img: "images/fried-momos.jpg" },
+  { name: "Grilled-Paneer-Blog", price: 100, img: "images/Grilled-Paneer-Blog.jpg" },
+  { name: "mix-pizza", price: 150, img: "images/mix-pizza.jpg" },
+  { name: "Vegetable-Sandwich", price: 50, img: "images/Vegetable-Sandwich.jpg" },
+  { name: "momm-chowmein", price: 120, img: "images/momm-chowmein.jpg" },
+  { name: "paneer-burger", price: 200, img: "images/paneer-burger.jpg" },
+  { name: "paneer-pizza", price: 80, img: "images/paneer-pizza.jpg" },
+  { name: "paneer-roll", price: 100, img: "images/paneer-roll.jpg" },
+  { name: "pizza-burger", price: 150, img: "images/pizza-burger.jpg" },
+  { name: "platter-momos", price: 50, img: "images/platter-momos.jpg" },
+  { name: "sweet-potato-fries", price: 120, img: "images/sweet-potato-fries.jpg" },
+  { name: "tandoori-momos", price: 200, img: "images/tandoori-momos.jpg" },
+  { name: "cheese-garlic-sandwich", price: 80, img: "images/veg-cheese-garlic-sandwich.jpg" },
+  { name: "veg-chowmein", price: 100, img: "images/veg-chowmein.jpg" },
+  { name: "Tandoori-Paneer-Pizza", price: 150, img: "images/Tandoori-Paneer-Pizza.jpg" },
+  { name: "veg-cheese-sandwich", price: 50, img: "images/veg-cheese-sandwich.jpg" }
+];
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+function render(list){
+    const grid = document.getElementById("foodGrid");
+    grid.innerHTML = "";
+
+    list.forEach((f, i) => {
+        const card = document.createElement('div');
+        card.className = 'food-card';
+        card.innerHTML = `
+            <div class="img-container">
+                <img src="${f.img}" alt="${f.name}" loading="lazy">
+            </div>
+            <div class="food-info">
+                <span class="food-name">${f.name}</span>
+                <span class="food-price">₹${f.price}</span>
+            </div>
+            <div class="food-actions">
+                <input type="number" min="1" value="1" class="qty" id="q-${i}">
+                <button class="add-btn" onclick="handleAddition(event, ${i})">ADD +</button>
+            </div>
+        `;
+
+        if (window.innerWidth > 1024) {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const rX = (rect.height / 2 - y) / 10;
+                const rY = (x - rect.width / 2) / 10;
+                card.style.transform = `rotateX(${rX}deg) rotateY(${rY}deg) scale(1.05)`;
+            });
+            card.addEventListener('mouseleave', () => card.style.transform = `rotateX(0) rotateY(0) scale(1)`);
+        }
+        grid.appendChild(card);
+    });
+}
+
+function handleAddition(event, index) {
+    createButterfly(event.clientX, event.clientY);
+    const qty = parseInt(document.getElementById(`q-${index}`).value) || 1;
+    const food = foods[index];  
+    const existing = cart.find(item => item.name === food.name);
+    if(existing) existing.qty += qty;
+    else cart.push({ ...food, qty });
+    updateCartUI();
+}
+function createButterfly(x, y) {
+    const b = document.createElement('div');
+    b.className = 'butterfly';
+    b.style.left = x + 'px'; b.style.top = y + 'px';
+    b.innerHTML = '<div class="wing"></div><div class="wing right"></div>';
+    document.body.appendChild(b);
+
+    const target = document.getElementById('cart-target').getBoundingClientRect();
+    
+    setTimeout(() => {
+        b.style.left = (target.left + 20) + 'px';
+        b.style.top = (target.top + 20) + 'px';
+        b.style.transform = 'scale(0.2) opacity(0)';
+    }, 50);
+    setTimeout(() => b.remove(), 800);
+}
+
+function updateCartUI(){
+    const container = document.getElementById("cart-items-container");
+    container.innerHTML = "";
+    
+    cart.forEach((c, i) => {
+        container.innerHTML += `<div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:10px; background:rgba(255,255,255,0.05); padding:8px; border-radius:8px;">
+            <span>${c.name} x${c.qty}</span>
+            <button onclick="removeItem(${i})" style="color:red; background:none; border:none; cursor:pointer;">✕</button>
+        </div>`;
+    });
+    const total = cart.reduce((sum, item) => sum + item.qty, 0);
+    document.getElementById("count-desktop").innerText = total;
+    document.getElementById("count-mobile").innerText = total;
+    localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+function removeItem(i) { cart.splice(i,1); updateCartUI(); }
+function searchFood(){
+    const v = document.getElementById("search").value.toLowerCase();
+    render(foods.filter(f => f.name.toLowerCase().includes(v)));
+}
+function bucket(){ window.location.href="cart.html"; }
+render(foods);
+updateCartUI();
+</script>
+</body>
+</html>

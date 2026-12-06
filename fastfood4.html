@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devkinundan | Non-Veg Special</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --accent: #ff0303;
+            --accent-dark: #b30000;
+            --accent-glow: rgba(255, 3, 3, 0.4);
+            --glass: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --btn-grad: linear-gradient(135deg, #ff4141 0%, #ff0303 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+            margin: 0; padding: 0;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            background-image: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url("https://img.freepik.com/premium-photo/assorted-indian-non-vegetarian-food-recipe-served-group-includes-chicken-curry-mutton-masala-anda-egg-curry-butter-chicken-biryani-tandoori-murg-chicken-tikka-naa-roti-ramadan_466689-40931.jpg?w=2000");
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* ================= NAVIGATION ================= */
+        .top-bar {
+            height: 80px;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(15px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            border-bottom: 2px solid var(--accent);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .brand {
+            font-size: clamp(18px, 4vw, 26px);
+            font-weight: 800;
+            color: var(--accent);
+            text-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        .search input {
+            width: clamp(120px, 25vw, 350px);
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            outline: none;
+        }
+
+        /* ================= RESPONSIVE LAYOUT ================= */
+        .layout {
+            display: grid;
+            grid-template-columns: 300px 1fr; /* Default for Desktop */
+            min-height: calc(100vh - 80px);
+        }
+
+        @media (max-width: 1024px) {
+            .layout { grid-template-columns: 1fr; } /* Stack vertically on tablet/mobile */
+        }
+
+        .side-menu {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(20px);
+            padding: 25px;
+            border-right: 1px solid var(--glass-border);
+            height: fit-content;
+            position: sticky;
+            top: 80px;
+        }
+
+        .side-menu h4 {
+            color: var(--accent);
+            margin-bottom: 15px;
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .side-btn {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 10px;
+            border: 1px solid var(--glass-border);
+            background: var(--glass);
+            color: white;
+            border-radius: 12px;
+            text-align: left;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: 600;
+        }
+
+        .side-btn:hover {
+            background: var(--accent);
+            transform: translateX(5px);
+        }
+
+        /* ================= DYNAMIC FOOD GRID ================= */
+        .food-scroll { padding: 30px; }
+
+        .food-grid {
+            display: grid;
+            /* 4 Columns on Laptop, 2 on Tablet, 1 on Mobile */
+            grid-template-columns: repeat(4, 1fr); 
+            gap: 25px;
+        }
+
+        @media (max-width: 1400px) { .food-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (max-width: 1100px) { .food-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 600px) { .food-grid { grid-template-columns: 1fr; } }
+
+        .food-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+            transition: 0.4s;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .food-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 15px 30px rgba(255, 3, 3, 0.2);
+        }
+
+        .img-container {
+            width: 100%;
+            height: 180px;
+            overflow: hidden;
+        }
+
+        .img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .food-card:hover img { transform: scale(1.1); }
+
+        .food-info { padding: 15px; text-align: center; }
+        .food-name { font-weight: 700; font-size: 1.1rem; margin-bottom: 5px; display: block; }
+        .food-price { color: var(--accent); font-weight: 800; font-size: 1.3rem; }
+
+        .food-actions {
+            padding: 15px;
+            display: flex;
+            gap: 10px;
+            background: rgba(0,0,0,0.2);
+        }
+
+        .qty {
+            width: 50px;
+            background: #000;
+            border: 1px solid var(--glass-border);
+            color: #fff;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .add-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            background: var(--btn-grad);
+            color: #fff;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        /* ================= LIVE CART LIST ================= */
+        .live-cart {
+            margin-top: 20px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            background: rgba(255,255,255,0.05);
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
+
+        #toast {
+            position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+            background: var(--accent); color: white; padding: 12px 30px;
+            border-radius: 50px; font-weight: 800; z-index: 2000; display: none;
+        }
+    </style>
+</head>
+<body>
+<div id="toast">Added to Bucket! 🔥</div>
+<div class="top-bar">
+    <div class="brand">🔥 DEV-NONVEG</div>
+    <div class="search"><input id="search" placeholder="Search..." onkeyup="searchFood()"></div>
+    <button class="side-btn" style="width:auto; margin:0; background:var(--btn-grad);" onclick="location.href='offers.html'">OFFERS</button>
+</div>
+<div class="layout">
+    <div class="side-menu">
+        <h4>Categories</h4>
+        <button class="side-btn" onclick="location.href='fastfood1.html'">🍔 Fast-food</button>
+        <button class="side-btn" onclick="location.href='fastfood2.html'">🍦 Ice-Cream</button>
+        <button class="side-btn" onclick="location.href='fastfood3.html'">🥗 Veg-Food</button>
+        
+        <button onclick="bucket()" class="add-btn" style="width:100%; margin-top:15px; padding:15px;">🛒 CHECKOUT (<span id="count">0</span>)</button>
+
+        <div class="live-cart" id="items">
+            </div>
+    </div>
+    <div class="food-scroll">
+        <div class="food-grid" id="foodGrid"></div>
+    </div>
+</div>
+<script>
+const foods = [
+     { name: "Chicken Biryani", price: 120, img: "https://static.vecteezy.com/system/resources/previews/068/286/629/large_2x/delicious-chicken-biryani-recipe-2023-photo.jpg" },
+  { name: "Mutton Biryani", price: 200, img: "https://png.pngtree.com/background/20250319/original/pngtree-indian-delicious-mutton-biryani-picture-image_16300554.jpg" },
+  { name: "Butter Chicken", price: 50, img: "https://www.indianhealthyrecipes.com/wp-content/uploads/2022/07/chicken-butter-masala-recipe.jpg" },
+  { name: "Chicken Tikka", price: 150, img: "https://www.krumpli.co.uk/wp-content/uploads/2024/11/Chicken-Tikka-Kebab-Skewers-2-1600-720x405.jpg" },
+  { name: "Chicken Tikka Masala", price: 100, img: "https://www.spicebangla.com/wp-content/uploads/2024/04/chicken-tikka-masala.jpg" },
+  { name: "Tandoori Chicken", price: 50, img: "https://www.easycookingwithmolly.com/wp-content/uploads/2023/11/air-fryer-whole-tandoori-chicken-3.jpg" },
+  { name: "Chicken curry", price: 50, img: "https://www.cubesnjuliennes.com/wp-content/uploads/2020/07/Instant-Pot-Chicken-Curry-Recipe.jpg" },
+  { name: "Mutton Curry", price: 50, img: "https://c.ndtvimg.com/2023-01/oqp7e4cg_mutton-curry_625x300_21_January_23.jpg" },
+  { name: "Rogan Josh", price: 50, img: "https://headbangerskitchen.com/wp-content/uploads/2024/08/ROGANJOSH-H2.jpg" },
+  { name: "Keema Masala", price: 150, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-4ckwCSSbgJhPwp8U87wJyvMp2Wy0Oak2tg&s" },
+  { name: "Chicken Korma", price: 50, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRU_mzyOklGY4PkBcVP8Dmq-sfj0IXHAtXGUw&s" },
+  { name: "Mutton Korma", price: 150, img: "https://theartisticcook.com/wp-content/uploads/2023/06/muttonkorma-latest1-1.jpg" },
+  { name: "Fish Curry", price: 50, img: "https://vismaifood.com/storage/app/uploads/public/daa/96d/7bc/thumb__1200_0_0_0_auto.jpg" },
+  { name: "Fish Fry", price: 250, img: "https://c.ndtvimg.com/2020-01/op8grfc_fish_625x300_11_January_20.jpg" },
+  { name: "Prawn Curry", price: 300, img: "https://www.licious.in/blog/wp-content/uploads/2020/12/thai-prawn-curry-530x530.jpg" },
+  { name: "Prawn Fry", price: 280, img: "https://c.ndtvimg.com/2020-07/09ig7vjo_prawns_625x300_10_July_20.jpg" },
+  { name: "Crab Masala", price: 350, img: "https://thumbs.dreamstime.com/b/crab-masala-indian-dish-prepared-spicy-gravy-full-masalas-india-133843863.jpg" },
+  { name: "Chicken 65", price: 220, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNxBxKYmEOSzTmI8HyR0bhj5kER1O5ZDbezA&s" },
+  { name: "Chicken Lollipop", price: 240, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQl1rXpnOyjSXpx5K6_ttGFMgG-7-Tx-InzTQ&s" },
+  { name: "Chicken Manchurian", price: 230, img: "https://www.indianhealthyrecipes.com/wp-content/uploads/2015/07/chicken-manchurian-1.jpg" },
+  { name: "Chicken Fried Rice", price: 200, img: "https://static.vecteezy.com/system/resources/thumbnails/046/748/104/small/a-plate-of-fried-rice-made-from-yesterday-s-leftovers-colorful-vegetables-and-diced-chicken-included-a-clean-white-background-photo.jpeg" },
+  { name: "Egg Fried Rice", price: 180, img: "https://twokooksinthekitchen.com/wp-content/uploads/2022/07/Chinese-egg-fried-rice.jpg" },
+  { name: "Chicken Noodles", price: 200, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQWCLkRqqay4hvOxR2zPu_jYOjUqCpADeyJRQ&s" },
+  { name: "Egg Curry", price: 160, img: "https://www.whiskaffair.com/wp-content/uploads/2019/03/Chettinad-Egg-Curry-2-3.jpg" },
+  { name: "Anda Bhurji", price: 150, img: "https://www.licious.in/blog/wp-content/uploads/2020/12/Egg-Bhurji.jpg" },
+  { name: "Omelette", price: 120, img: "https://www.healthyfood.com/wp-content/uploads/2018/02/Basic-omelette.jpg" },
+  { name: "Chicken Shawarma", price: 250, img: "https://thumbs.dreamstime.com/b/authentic-middle-eastern-chicken-shawarma-roll-creamy-garlic-sauce-olives-authentic-middle-eastern-chicken-shawarma-roll-411546807.jpg" },
+  { name: "Grilled Chicken", price: 320, img: "https://www.southernliving.com/thmb/G7iX74IV4kpYq2pzQrORZyeL9P8=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/27737_SupT_spinbottl_008-1c7b541f7a9f473cb064d686546231d7.jpg" },
+  { name: "Chicken Burger", price: 220, img: "https://substackcdn.com/image/fetch/$s_!VeEJ!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F7dcb7743-3eb4-4788-b79e-5f4a6fcbc42c_3374x3080.jpeg" },
+  { name: "Chicken Pizza", price: 350, img: "https://static.toiimg.com/thumb/53339084.cms?imgsize=85489&width=800&height=800" },
+  { name: "Pepper Chicken", price: 260, img: "https://madscookhouse.com/wp-content/uploads/2021/08/Spicy-Back-Pepper-Chicken-500x500.jpg" },
+  { name: "Chicken Chettinad", price: 280, img: "https://www.cookwithnabeela.com/wp-content/uploads/2024/03/ChickenChettinad.webp" },
+  { name: "Mutton Sukka", price: 320, img: "https://spiceindiaonline.com/wp-content/uploads/2018/11/Mutton-Chukka-Varuval-1.jpg" },
+  { name: "Chicken Sukka", price: 280, img: "https://www.thetakeiteasychef.com/wp-content/uploads/2016/07/CS-Featured.jpg" },
+  { name: "Fish Tikka", price: 260, img: "https://www.spiritofindiapattaya.com/wp-content/uploads/2018/08/Achari-Fish-Tikka.gif" },
+  { name: "Fish Biryani", price: 300, img: "https://cdn.shopify.com/s/files/1/1785/5627/t/60/assets/historical_odyssey_fish_biryani-1701905854473_1000x.jpg?v=1701905856" },
+  { name: "Chicken Dum Biryani", price: 320, img: "https://t4.ftcdn.net/jpg/12/36/95/09/360_F_1236950902_WdmHKltisVpaQ3aJnfN5ag0IcAuKDNqs.jpg" },
+  { name: "Mutton Nihari", price: 350, img: "https://www.licious.in/blog/wp-content/uploads/2022/02/shutterstock_1968745693-min-750x750.jpg" },
+  { name: "Chicken Pakora", price: 200, img: "https://atanurrannagharrecipe.com/wp-content/uploads/2022/12/Chicken-Pokoda-Photo-01.jpg" },
+  { name: "Fish Pakora", price: 220, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKLUdtRM-Mrcgns_ypjFFD5dK1MGohed13pw&s" },
+  { name: "Chicken Seekh Kebab", price: 260, img: "https://www.bigsams.in/wp-content/uploads/2024/03/3.png" },
+  { name: "Mutton Seekh Kebab", price: 300, img: "https://ghizafoods.com/images/products/mutton-seekh-kabab.jpeg" },
+  { name: "Chicken Kebab", price: 240, img: "https://media.istockphoto.com/id/538168264/photo/vegetable-and-meat-skewers-in-a-herb-marinade.jpg?s=612x612&w=0&k=20&c=qoHePaYTT5oz90YeZQ-6XBV_Ant1ePesFbc42zTuhPU=" },
+  { name: "Reshmi Kebab", price: 280, img: "https://thumbs.dreamstime.com/b/grilled-chicken-skewers-herbs-spices-black-plate-kababs-lime-sauce-marinated-meat-cooked-delicious-flavorful-indian-410782598.jpg" },
+  { name: "Chicken Masala", price: 260, img: "https://i.ytimg.com/vi/FKqxlQgCemM/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCMIEAvjOQgMJg31IflvHmsW3jjow" },
+  { name: "Mutton Masala", price: 320, img: "https://i.ytimg.com/vi/cv0vtVJyhEk/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLCIdgPBHznHA8HdXYsHsviT4Y8Cxg" },
+  { name: "Chicken Handi", price: 280, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtujAQaxvnyJjGcLUp0wE7WixTUDFFbESoNg&s" },
+  { name: "Mutton Handi", price: 340, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoYdUl9O5qCn6lFVU9Xl_WxtmTGkQvNpCPvQ&sg" },
+  { name: "Fish Cutlet", price: 220, img: "https://jalojog.com/wp-content/uploads/2024/02/fish-cutlet.jpg" },
+  { name: "Chicken Cutlet", price: 230, img: "https://i.ytimg.com/vi/N8f4iyklkAw/sddefault.jpg" },
+  { name: "Chicken Sausage", price: 200, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlz3-nZ-ldhF0NkJiRZfxqd9hDn-DnPrMfBg&s" },
+  { name: "Chicken Roll", price: 180, img: "https://media.istockphoto.com/id/475712608/photo/turkish-doner-kebab-shawarma-roll-with-meat-and-pita-bread.jpg?s=612x612&w=0&k=20&c=KjPi2zprOWZ6Mkdyxe5vCz9T-hQgMwYVDeLIx5BnolA=" },
+  { name: "Egg Roll", price: 160, img: "https://orders.popskitchen.in/chinese/storage/sites/6/2024/09/image-298.png" },
+  { name: "Chicken Momos", price: 220, img: "https://static.india.com/wp-content/uploads/2024/12/FEATURE-2024-12-15T174448.090.jpg?impolicy=Medium_Widthonly&w=350&h=263" },
+  { name: "Mutton Momos", price: 260, img: "https://instalacarte.com/media/cache/mobile_image/product/9993/236074/87a9ff21aeb36862fd9bd8603c0ebeb5.jpeg" },
+  { name: "Chicken Soup", price: 150, img: "https://assets.epicurious.com/photos/57c5aa88cf9e9ad43de2d966/master/pass/spicy-asian-chicken-soup.jpg" },
+  { name: "Sweet & Sour Chicken", price: 280, img: "https://jalojog.com/wp-content/uploads/2024/02/Sweet-and-sour-chicken-square-FS-0833.jpg" },
+  { name: "Kung Pao Chicken", price: 300, img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZZKrGQGLyzGKL98_O5UbrV1MR8kttvNYSFA&s" },
+  { name: "Chicken Schnitzel", price: 320, img: "https://somebodyfeedseb.com/wp-content/uploads/2024/04/Square-2024.04.15-Chicken-holstein-3337.jpg" },
+  { name: "Roast Chicken", price: 350, img: "https://www.bestdressedchicken.com/wp-content/uploads/2018/04/herb-roasted-chicken.jpg" }
+];
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+function render(list){
+    const grid = document.getElementById("foodGrid");
+    grid.innerHTML = "";
+    list.forEach((f, i) => {
+        grid.innerHTML += `
+            <div class="food-card">
+                <div class="img-container"><img src="${f.img}"></div>
+                <div class="food-info">
+                    <span class="food-name">${f.name}</span>
+                    <span class="food-price">₹${f.price}</span>
+                </div>
+                <div class="food-actions">
+                    <input type="number" min="1" value="1" class="qty" id="q-${i}">
+                    <button class="add-btn" onclick="addItem(${i})">Add +</button>
+                </div>
+            </div>`;
+    });
+}
+function addItem(i){
+    const qtyInput = document.getElementById(`q-${i}`);
+    const qty = parseInt(qtyInput.value) || 1;
+    const existing = cart.find(item => item.name === foods[i].name);  
+    if(existing) existing.qty += qty;
+    else cart.push({ name: foods[i].name, price: foods[i].price, qty: qty });
+    
+    showToast(`${qty} x ${foods[i].name} Added`);
+    updateCartUI();
+}
+function removeItem(index){
+    cart.splice(index, 1);
+    updateCartUI();
+}
+function updateCartUI(){
+    const itemsDiv = document.getElementById("items");
+    itemsDiv.innerHTML = "";
+    cart.forEach((c, i) => {
+        itemsDiv.innerHTML += `
+            <div class="cart-item">
+                <span>${c.name} x${c.qty}</span>
+                <button onclick="removeItem(${i})" style="color:var(--accent); background:none; border:none; cursor:pointer; font-weight:800;">✕</button>
+            </div>`;
+    });
+    document.getElementById("count").innerText = cart.reduce((sum, item) => sum + item.qty, 0);
+    localStorage.setItem("cart", JSON.stringify(cart));
+}
+function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.innerText = msg; t.style.display = "block";
+    setTimeout(() => { t.style.display = "none"; }, 2000);
+}
+function searchFood(){
+    const v = document.getElementById("search").value.toLowerCase();
+    render(foods.filter(f => f.name.toLowerCase().includes(v)));
+}
+function bucket(){ window.location.href="cart.html"; }
+updateCartUI();
+render(foods);
+</script>
+</body>
+</html>

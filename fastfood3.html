@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devkinundan Veg | Premium Experience</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --veg-green: #00ff88;
+            --veg-dark: #1b4332;
+            --gold: #f1c40f;
+            --glass: rgba(255, 255, 255, 0.07);
+            --border: rgba(255, 255, 255, 0.15);
+            --btn-grad: linear-gradient(45deg, #00b09b, #96c93d);
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+            margin: 0; padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top right, #0d1b1e, #030807);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* ================= PREMIUM NAVBAR ================= */
+        .top-bar {
+            height: 80px;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(20px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            border-bottom: 2px solid var(--veg-green);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .brand {
+            font-size: clamp(18px, 5vw, 26px);
+            font-weight: 800;
+            
+            /* Fallback color for older browsers */
+            color: #00ff88; 
+            
+            /* Gradient Magic */
+            background: linear-gradient(to right, #00ff88, #80ffdb);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+
+            /* Glow Effect */
+            filter: drop-shadow(0 0 10px rgba(0, 255, 136, 0.3));
+        }
+
+        .search input {
+            width: clamp(120px, 20vw, 300px);
+            padding: 12px 20px;
+            border-radius: 50px;
+            border: 1px solid var(--border);
+            background: var(--glass);
+            color: white;
+            outline: none;
+            transition: 0.4s;
+        }
+
+        .offers-btn {
+            background: linear-gradient(45deg, #f1c40f, #e67e22);
+            color: #000;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 800;
+            cursor: pointer;
+            border: none;
+            transition: 0.3s;
+        }
+
+        /* ================= LAYOUT ================= */
+        .layout {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            min-height: calc(100vh - 80px);
+        }
+
+        .side-menu {
+            background: rgba(0, 0, 0, 0.3);
+            border-right: 1px solid var(--border);
+            padding: 25px;
+            position: sticky;
+            top: 80px;
+            height: calc(100vh - 80px);
+            overflow-y: auto;
+        }
+
+        .side-btn {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 12px;
+            border: 1px solid var(--border);
+            background: var(--glass);
+            color: white;
+            border-radius: 15px;
+            text-align: left;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        /* ================= LIVE CART LIST STYLE ================= */
+        .live-cart-container {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255,255,255,0.05);
+            padding: 10px 15px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            font-size: 14px;
+            animation: slideIn 0.3s ease;
+        }
+
+        .cart-item-info b { color: var(--veg-green); }
+
+        .remove-item-btn {
+            background: rgba(255, 87, 87, 0.2);
+            color: #ff5757;
+            border: 1px solid #ff5757;
+            width: 24px; height: 24px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 12px;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        /* ================= FOOD GRID ================= */
+        .food-scroll { padding: 30px; }
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .food-card {
+            background: var(--glass);
+            border-radius: 30px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .food-card img { width: 100%; height: 160px; object-fit: cover; border-radius: 20px; }
+        
+        .price-tag { color: var(--veg-green); font-size: 1.3rem; font-weight: 800; }
+
+        .food-actions { display: flex; gap: 10px; margin-top: 15px; }
+        .qty-input { width: 50px; background: #000; border: 1px solid var(--border); color: #fff; border-radius: 10px; text-align: center; }
+        
+        .add-btn {
+            flex: 1; padding: 12px; border: none; border-radius: 15px;
+            background: var(--btn-grad); color: white; font-weight: 800; cursor: pointer;
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 1100px) { .food-grid { grid-template-columns: repeat(2, 1fr); } }
+
+        @media (max-width: 768px) {
+            .layout { grid-template-columns: 1fr; }
+            .side-menu { position: relative; top: 0; height: auto; border-right: none; }
+            .food-grid { grid-template-columns: 1fr; }
+        }
+
+        #toast {
+            position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+            background: var(--veg-green); color: black; padding: 12px 30px;
+            border-radius: 50px; font-weight: 800; z-index: 2000; display: none;
+        }
+
+        @keyframes slideIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
+    </style>
+</head>
+<body>
+<div id="toast">Added! 🥗</div>
+<div class="top-bar">
+    <div class="brand">🥗 DEVKINUNDAN VEG</div>
+    <div class="search"><input id="search" placeholder="Search..." onkeyup="searchFood()"></div>
+    <button class="offers-btn" onclick="location.href='offers.html'">🎉 OFFERS</button>
+</div>
+<div class="layout">
+    <div class="side-menu">
+        <h4>CATEGORIES</h4>
+        <button class="side-btn" onclick="location.href='fastfood1.html'">🍔 Fastfood</button>
+        <button class="side-btn" onclick="location.href='fastfood2.html'">🍦 Ice-Cream</button>
+        <button class="side-btn" onclick="location.href='fastfood4.html'">🍗 Non-Veg</button>
+        
+        <button class="side-btn" onclick="bucket()" style="background: var(--veg-green); color: black; font-weight: 800; border: none; margin-top: 20px;">
+            🛍 CHECKOUT (<span id="count">0</span>)
+        </button>
+
+        <div class="live-cart-container">
+            <h4 style="font-size: 12px; margin-bottom: 10px; color: var(--veg-green);">LIVE BUCKET</h4>
+            <div id="cartList">
+                <p style="opacity: 0.5; font-size: 13px;">Your bucket is empty</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="food-scroll">
+        <div class="food-grid" id="foodGrid"></div>
+    </div>
+</div>
+<script>
+const foods = [
+   {id: 1 , name: "shahi paneer", price: 120, img: "https://cdn.tasteatlas.com/images/dishes/ceff65c140064d6285fc3814534a349b.jpg?w=1476&h=830" },
+  {id:2 , name: "Malai kofta", price: 200, img: "https://cdn.tasteatlas.com/images/dishes/7cd03979f70949c08f779a686919d7e3.jpg?w=1476&h=830" },
+  {id:3 , name: "Dal tadka", price: 50, img: "https://cdn.tasteatlas.com/images/dishes/617f5d93003c43a992244eff2dd52b6d.jpg?w=1476&h=830" },
+  {id: 4, name: "Pav bhaj", price: 150, img: "https://cdn.tasteatlas.com/Images/Dishes/f77866f0f5474fc0b41d316f885edcc3.jpg?w=1476&h=830" },
+  {id: 5, name: "Misal", price: 100, img: "https://cdn.tasteatlas.com/Images/Dishes/181106e0dc5249ac8f8089098048cc02.jpg?w=1476&h=830" },
+  {id:6 , name: "Dal ", price: 50, img: "https://cdn.tasteatlas.com/images/dishes/e251e29e128b4045bc5c2baec60f946d.jpg?w=1476&h=830" },
+  {id: 7, name: "paneer tikka", price: 50, img: "https://cdn.tasteatlas.com/images/dishes/16dbebbff2e04e0d984f4ed83be93b97.jpg?w=1476&h=830" },
+  {id: 8, name: "Palak paneer", price: 50, img: "https://cdn.tasteatlas.com/Images/Dishes/4ecba690cc0b47809d43d70c7a6b3a39.jpg?w=1476&h=830" },
+  {id: 9, name: "Dahi Vada", price: 50, img: "https://cdn.tasteatlas.com/Images/Dishes/bf8970f08f764a01b9b416c5c3330204.jpg?w=604&h=340" },
+  {id: 10, name: "Mattar paneer", price: 150, img: "https://cdn.tasteatlas.com/Images/Dishes/ef2e189156f642d989e433c2af47a584.jpg?w=604&h=340" },
+  {id: 11, name: "Aloo gobi", price: 50, img: "https://cdn.tasteatlas.com/Images/Dishes/d5e9d11a668640eb9cfd790b4c21436a.jpg?w=604&h=340" },
+  {id: 12, name: "Gobi Manchurion", price: 150, img: "https://cdn.tasteatlas.com/images/dishes/cba6279ae21445539df7e5f35b063bcb.jpg?w=604&h=340" },
+  {id: 13, name: "Rajma ", price: 50, img: "https://cdn.tasteatlas.com/Images/Dishes/25ab742da91d49b18b1a7f8a9a3f1b18.jpg?w=604&h=340" },
+  {id: 14, name: "Dal  Makhani", price: 150, img: "https://img.freepik.com/premium-photo/dal-makhani-makhni-is-popular-dish-from-india-made-with-ingredients-like-whole-black-lentil-butter-cream_601128-6563.jpg" },
+  {id: 15, name: "Chana Masala", price: 150, img: "https://cdn.tasteatlas.com/Images/Dishes/393074c0c9854ccdbb78da71a8686b86.jpg?w=604&h=340" },
+  {id: 16, name: "Patrode", price: 50, img: "https://cdn.tasteatlas.com/images/dishes/f0a30d373ee6437f8068dc9997be8701.jpg?w=604&h=340" },
+  {id:17 , name: "Aloo matar", price: 150, img: "https://cdn.tasteatlas.com/Images/Dishes/a3d5bb50c23b403cb36a8dfd2b90f203.jpg?w=604&h=340" },
+  {id: 18, name: "Masala vada", price: 50, img: "https://cdn.tasteatlas.com/images/dishes/8b47ef43b3ea4bb88ef6131d63d873c9.jpg?w=604&h=340" },
+  {id: 19, name: "Baingan bharta", price: 150, img: "https://cdn.tasteatlas.com/Images/Dishes/3dac64e6c7ab4136afce851b23e306ee.jpg?w=604&h=340" },
+  {id: 20, name: "Dum aloo", price: 50, img: "https://cdn.tasteatlas.com/Images/Dishes/ca524d1a5f2644b7baa1a8d84422c0b8.jpg?w=604&h=340" },
+  {id: 21, name: "Dhokla", price: 150, img: "https://cdn.tasteatlas.com/Images/Dishes/148d38515fc64278a65b71df7bb00725.jpg?w=604&h=340" },
+  {id: 22, name: "Bhindi do Pyaza", price: 50, img: "https://cdn.tasteatlas.com/images/dishes/2638447c171a4bc196b4110992e082b4.jpg?w=604&h=340" },
+  {id: 23, name: "Mirchi ka salan", price: 80, img:" https://cdn.tasteatlas.com/images/dishes/20ed79cc595943848b5fd4ad7b739184.jpg?w=604&h=340" },
+  {id: 24, name: "Bisi bele bath", price: 150, img: "https://cdn.tasteatlas.com/Images/Dishes/aa4f2eb13796465e96a0ea39a5663943.jpg?w=604&h=340" },
+  {id: 25, name: "Gobi Matar", price: 50, img: "https://cdn.tasteatlas.com/images/dishes/7f224317eda8428688c60fd0ad28c625.jpg?w=604&h=340" },
+  {id: 26, name: "Palak Dal", price: 150, img: "https://cdn.tasteatlas.com/images/dishes/3bd221fc5d804c589a5a1f7672896446.jpg?w=604&h=340" },
+  {id: 27, name: "Kosambari", price: 50, img: "https://cdn.tasteatlas.com/Images/Dishes/ca05cba338fa4eea8a6372dd39d7dc02.jpg?w=604&h=340" },
+  {id: 28, name: "Bhara Kabab", price: 150, img: "https://cdn.tasteatlas.com/images/dishes/642a3edb29094c5589221f90ec6fce2d.jpg?w=604&h=340" },
+  {id: 29, name: "Dahi ke Kabab", price: 150, img: "https://cdn.tasteatlas.com/images/dishes/d1a0acd5a40b4236a74b7fca2efd5df0.jpg?w=604&h=340" },
+  {id: 30, name: "Aloo Baingan", price: 50, img: "https://cdn.tasteatlas.com/Images/Dishes/36bf01920ea0483e82d1dacc69747eed.jpg?w=604&h=340" },
+  {id: 31, name: "Matar Mushroom", price: 150, img: "https://cdn.tasteatlas.com/images/dishes/4bdfca09f71d4fd09b08c2199f5bb9d8.jpg?w=604&h=340" },
+  {id: 32, name: "Gajar Matar", price: 50, img: "https://cdn.tasteatlas.com/images/dishes/127907fd4c9147b2bbda4c4ac884deec.jpg?w=604&h=340" },
+  {id: 33, name: "Bhindi kadhi", price: 150, img: "https://cdn.tasteatlas.com/images/dishes/8ccdf55cd6f344b6b3cc84385100d2d3.jpg?w=604&h=340" },
+  {id: 34, name: "Ananas gojju", price: 50, img: "https://cdn.tasteatlas.com/images/dishes/0903daef208d41b7b650f5c12cd673db.jpg?w=604&h=340" },
+  {id: 35, name: "Aloo rasedar", price: 150, img: "https://cdn.tasteatlas.com/images/dishes/78200674986d4c598a8a3e0b1ebcfed4.jpg?w=604&h=340" },
+  {id: 36, name: "Bharli Vangi", price: 150, img: "https://cdn.tasteatlas.com/images/dishes/025ea92f18024d50a927ab80d9db10c0.jpg?w=604&h=340" },
+  {id: 37, name: "Pappu charu", price: 50, img: "https://cdn.tasteatlas.com/Images/Dishes/353f4d679be147579c8ce95df4995b16.jpg?w=604&h=340" },
+  {id: 38, name: "Undhiyu", price: 150, img: "https://cdn.tasteatlas.com/Images/Dishes/230c43d1259d418e8ef263e6dd25e998.jpg?w=604&h=340" },
+  {id: 39, name: "Tandoori Tamatar", price: 50, img: "https://cdn.tasteatlas.com/images/dishes/03f6ee1fc58f416fb3d8289c362efeeb.jpg?w=604&h=340" },
+  {id: 40, name: "Palak kofta curry", price: 150, img: "https://cdn.tasteatlas.com/images/dishes/e67449e671e84b16bfb68cc6ea3e7af3.jpg?w=604&h=340" },
+  {id: 41, name: "Pindi Chole", price: 50, img: "https://cdn.tasteatlas.com/images/dishes/210b9d7834864d72b61cd85dc5a52b00.jpg?w=604&h=340" },
+  {id: 42, name: "Miso Soup", price: 150, img: "https://cdn.tasteatlas.com/images/dishes/1d294997f74843978bb2d48c0f83c6e6.jpg?w=1476&h=830" },
+  {id: 43, name: "Bisi bele bhat", price: 50, img: "https://www.vegrecipesofindia.com/wp-content/uploads/2017/01/bisi-bele-bath-recipes-6.jpg" },
+  {id: 44, name: "Paneer butter", price: 150, img: "https://www.vegrecipesofindia.com/wp-content/uploads/2014/05/paneer-butter-masala-1a.jpg" },
+  {id: 45, name: "Kadhi Pakora", price: 50, img: "https://www.vegrecipesofindia.com/wp-content/uploads/2012/01/punjabi-kadhi-pakora-recipe-2.jpg" },
+  {id: 46, name: "Masala Dosa", price: 150, img: "https://www.vegrecipesofindia.com/wp-content/uploads/2010/01/masala-dosa-recipe-hotel-style-3.jpg" },
+  {id: 47, name: "Masala Bhindi ", price: 50, img: "https://www.vegrecipesofindia.com/wp-content/uploads/2013/04/bhindi-masala-1.jpg" },
+  {id: 48, name: "Sambar", price: 150, img: "https://www.vegrecipesofindia.com/wp-content/uploads/2009/07/sambar.jpg" },
+  {id: 49, name: "veg Kurma", price: 50, img: "https://www.vegrecipesofindia.com/wp-content/uploads/2015/12/hotel-style-veg-kurma-recipe-2.jpg" },
+  {id: 50, name: "Salads", price: 150, img: "https://i1.wp.com/wp-backend.thefearlesscooking.com/wp-content/uploads/2023/06/WhatsApp-Image-2023-06-21-at-16.41.30.jpeg?resize=1024%2C1024&ssl=1" },
+  {id: 51, name: "Mix Veg Pasta", price: 50, img: "https://i2.wp.com/wp-backend.thefearlesscooking.com/wp-content/uploads/2023/06/WhatsApp-Image-2023-06-21-at-15.44.31.jpeg?resize=1024%2C768&ssl=1" },
+  {id: 52, name: "Maggi", price: 150, img: "https://i2.wp.com/wp-backend.thefearlesscooking.com/wp-content/uploads/2023/06/WhatsApp-Image-2023-06-21-at-13.10.14-1.jpeg?resize=1024%2C1024&ssl=1" },
+  {id: 53, name: "Masala Papad", price: 50, img: "https://www.spiceupthecurry.com/wp-content/uploads/2015/07/masala-papad-1-1024x1536.jpg" },
+  {id: 54, name: "Aloo Chaat ", price: 150, img: "https://www.spiceupthecurry.com/wp-content/uploads/2012/02/aloo-chaat-1-1024x1536.jpg" },
+  {id: 55, name: "Chilli Paneer ", price: 50, img: "https://clubmahindra.gumlet.io/blog/images/chillipane-cbc15f3daaee08a-resized.jpg?w=576&dpr=1.3" },
+ ];
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+function render(list){
+    const grid = document.getElementById("foodGrid");
+    grid.innerHTML = "";
+    list.forEach((f)=>{
+        grid.innerHTML += `
+            <div class="food-card">
+                <img src="${f.img}">
+                <div class="food-info">
+                    <h3>${f.name}</h3>
+                    <span class="price-tag">₹${f.price}</span>
+                </div>
+                <div class="food-actions">
+                    <input type="number" min="1" value="1" class="qty-input" id="qty-${f.id}">
+                    <button class="add-btn" onclick="addItem(${f.id})">ADD +</button>
+                </div>
+            </div>`;
+    });
+}
+function addItem(foodId){
+    const food = foods.find(f => f.id === foodId);
+    const qty = parseInt(document.getElementById(`qty-${foodId}`).value) || 1;
+    const existing = cart.find(item => item.id === foodId);
+    if(existing) existing.qty += qty;
+    else cart.push({ ...food, qty: qty });
+    
+    showToast(`${food.name} added!`);
+    updateCartUI();
+}
+function removeItem(id) {
+    cart = cart.filter(item => item.id !== id);
+    updateCartUI();
+}
+function updateCartUI(){
+    const cartList = document.getElementById("cartList");
+    const countSpan = document.getElementById("count");
+    
+    if(cart.length === 0) {
+        cartList.innerHTML = `<p style="opacity: 0.5; font-size: 13px;">Your bucket is empty</p>`;
+    } else {
+        cartList.innerHTML = "";
+        cart.forEach(item => {
+            cartList.innerHTML += `
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        <b>${item.qty}x</b> ${item.name}
+                    </div>
+                    <button class="remove-item-btn" onclick="removeItem(${item.id})">✕</button>
+                </div>`;
+        });
+    }
+
+    countSpan.innerText = cart.reduce((sum, item) => sum + item.qty, 0);
+    localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.innerText = msg; t.style.display = "block";
+    setTimeout(() => { t.style.display = "none"; }, 2000);
+}
+function searchFood(){
+    const v = document.getElementById("search").value.toLowerCase();
+    render(foods.filter(f => f.name.toLowerCase().includes(v)));
+}
+function bucket(){ 
+    if(cart.length === 0) return alert("Your bucket is empty!");
+    window.location.href = 'cart.html';
+}
+updateCartUI();
+render(foods);
+</script>
+</body>
+</html>
